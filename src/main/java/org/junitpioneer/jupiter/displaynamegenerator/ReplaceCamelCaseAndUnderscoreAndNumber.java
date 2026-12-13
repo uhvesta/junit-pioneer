@@ -13,6 +13,7 @@ package org.junitpioneer.jupiter.displaynamegenerator;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import org.junit.jupiter.api.DisplayNameGenerator;
 
@@ -78,11 +79,11 @@ public class ReplaceCamelCaseAndUnderscoreAndNumber extends DisplayNameGenerator
 		// Some cases can lead to double spaces - i.e.: underscore (closing) followed by capital letter
 		var joined = String.join(" ", list).replaceAll("\\s{2}", " ");
 		// Capitalize the first letter
-		return joined.substring(0, 1).toUpperCase() + joined.substring(1);
+		return joined.substring(0, 1).toUpperCase(Locale.ROOT) + joined.substring(1);
 	}
 
 	private String formatCamelCase(String in) {
-		return in.replaceAll("(\\d+)", " $1").replaceAll("([A-Z]+)", " $1").toLowerCase();
+		return in.replaceAll("(\\d+)", " $1").replaceAll("([A-Z]+)", " $1").toLowerCase(Locale.ROOT);
 	}
 
 	private boolean hasParameters(Method method) {
