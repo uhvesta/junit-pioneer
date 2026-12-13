@@ -17,6 +17,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -51,15 +52,27 @@ class DisabledUntilExtensionTests {
 	@Test
 	@DisplayName("Should enable test with `date` in the past")
 	void shouldEnableTestWithUntilDateInThePast() {
+		final LocalDate before = LocalDate.now();
 		final ExecutionResults results = PioneerTestKit
 				.executeTestMethod(DisabledUntilTestCases.class, "testIsAnnotatedWithDateInThePast");
+		final LocalDate after = LocalDate.now();
 		assertThat(results).hasSingleStartedTest();
 		assertThat(results).hasSingleSucceededTest();
 		assertThat(results).hasNumberOfSkippedTests(0);
+		// Account for midnight rollover and non-monotonic wall-clock adjustments between reads
 		assertThat(results)
 				.hasSingleReportEntry()
 				.firstValue()
-				.contains("1993-01-01", LocalDate.now().format(DateTimeFormatter.ISO_DATE));
+				.contains("1993-01-01")
+				.satisfiesAnyOf(
+					value -> Assertions.assertThat(value).contains(before.format(DateTimeFormatter.ISO_DATE)),
+					value -> Assertions.assertThat(value).contains(after.format(DateTimeFormatter.ISO_DATE)),
+					value -> Assertions
+							.assertThat(value)
+							.contains(before.plusDays(1).format(DateTimeFormatter.ISO_DATE)),
+					value -> Assertions
+							.assertThat(value)
+							.contains(before.minusDays(1).format(DateTimeFormatter.ISO_DATE)));
 	}
 
 	@Test
