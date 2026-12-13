@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.NoSuchElementException;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
@@ -168,20 +169,24 @@ class RetryingTestExtension implements TestTemplateInvocationContextProvider, Te
 				// put the original exception's message first, so tools can parse it correctly
 				// and include the test execution number, to make it easier to correlate the
 				// failure with a specific execution
-				var testAbortedException = new TestAbortedException(format(
-					"%s%nTest execution #%d (of up to %d) failed ~> will retry in %d ms with max jitter %d ms...",
-					exception.getMessage(), retriesSoFar, maxRetries, suspendForMs, maxJitterMs), exception);
+				var testAbortedException = new TestAbortedException(String
+						.format(Locale.ROOT,
+							"%s%nTest execution #%d (of up to %d) failed ~> will retry in %d ms with max jitter %d ms...",
+							exception.getMessage(), retriesSoFar, maxRetries, suspendForMs, maxJitterMs),
+					exception);
 				seenExceptions.add(testAbortedException);
 				throw testAbortedException;
 			} else {
-				var testAbortedException = new TestAbortedException(
-					format("%s%nTest execution #%d (of up to %d) failed ~> will not retry any more",
-						exception.getMessage(), retriesSoFar, maxRetries),
+				var testAbortedException = new TestAbortedException(String
+						.format(Locale.ROOT, "%s%nTest execution #%d (of up to %d) failed ~> will not retry any more",
+							exception.getMessage(), retriesSoFar, maxRetries),
 					exception);
 				seenExceptions.add(testAbortedException);
-				throw new MultipleFailuresError(format(
-					"Test execution #%d (of up to %d with at least %d successes) failed ~> test fails - see cause for details",
-					retriesSoFar, maxRetries, minSuccess), seenExceptions);
+				throw new MultipleFailuresError(String
+						.format(Locale.ROOT,
+							"Test execution #%d (of up to %d with at least %d successes) failed ~> test fails - see cause for details",
+							retriesSoFar, maxRetries, minSuccess),
+					seenExceptions);
 			}
 		}
 

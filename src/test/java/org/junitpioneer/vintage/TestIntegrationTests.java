@@ -15,6 +15,7 @@ import static org.junitpioneer.testkit.assertion.PioneerAssert.assertThat;
 import static org.junitpioneer.vintage.ExpectedExceptionExtension.EXPECTED_EXCEPTION_WAS_NOT_THROWN;
 
 import java.nio.file.InvalidPathException;
+import java.util.Locale;
 
 import org.junit.jupiter.api.extension.ExtensionConfigurationException;
 import org.junitpioneer.testkit.ExecutionResults;
@@ -98,7 +99,8 @@ class TestIntegrationTests {
 	void testWithTimeout_exceedsTimeout_fails() throws Exception {
 		ExecutionResults results = PioneerTestKit
 				.executeTestMethod(TestTestCases.class, "testWithTimeout_exceedsTimeout");
-		String expectedMessage = format(TimeoutExtension.TEST_RAN_TOO_LONG, "testWithTimeout_exceedsTimeout()", 1);
+		String expectedMessage = String
+				.format(Locale.ROOT, TimeoutExtension.TEST_RAN_TOO_LONG, "testWithTimeout_exceedsTimeout()", 1);
 		// the message contains the actual run time, which is unpredictable, so it has to be cut off for the assertion
 		String expectedKnownPrefix = expectedMessage.substring(0, expectedMessage.length() - 6);
 

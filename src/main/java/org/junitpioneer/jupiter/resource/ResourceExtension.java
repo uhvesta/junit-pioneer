@@ -20,6 +20,7 @@ import java.lang.reflect.Parameter;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.locks.Lock;
@@ -259,7 +260,8 @@ class ResourceExtension implements ParameterResolver, InvocationInterceptor {
 		if (parameterCount > 1) {
 			// @formatter:off
 			String message =
-					format(
+					String.format(
+							Locale.ROOT,
 							"A test method has %d parameters annotated with @Shared with the same factory type "
 									+ "and name; this is redundant, so it is not allowed",
 							parameterCount);

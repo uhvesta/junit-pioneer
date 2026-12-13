@@ -10,13 +10,13 @@
 
 package org.junitpioneer.jupiter.params;
 
-import static java.lang.String.format;
 import static java.util.stream.Collectors.toUnmodifiableSet;
 
 import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 import org.junit.jupiter.api.extension.ParameterContext;
@@ -41,8 +41,10 @@ class SimpleAggregator implements ArgumentsAggregator {
 				.filter(constructor -> constructor.getParameterCount() == accessor.size())
 				.collect(toUnmodifiableSet());
 		if (constructors.isEmpty())
-			throw new ArgumentsAggregationException(format(
-				"Could not aggregate arguments, no public constructor with %d parameters was found.", accessor.size()));
+			throw new ArgumentsAggregationException(String
+					.format(Locale.ROOT,
+						"Could not aggregate arguments, no public constructor with %d parameters was found.",
+						accessor.size()));
 		return tryEachConstructor(constructors, accessor);
 	}
 
@@ -70,9 +72,10 @@ class SimpleAggregator implements ArgumentsAggregator {
 			throw new ArgumentsAggregationException(
 				"Could not aggregate arguments, no matching public constructor was found.");
 		if (matchingConstructors.size() > 1)
-			throw new ArgumentsAggregationException(
-				format("Could not aggregate arguments. Expected only one matching public constructor but found %d: %s",
-					matchingConstructors.size(), matchingConstructors));
+			throw new ArgumentsAggregationException(String
+					.format(Locale.ROOT,
+						"Could not aggregate arguments. Expected only one matching public constructor but found %d: %s",
+						matchingConstructors.size(), matchingConstructors));
 		return value;
 	}
 

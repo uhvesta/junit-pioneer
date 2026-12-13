@@ -21,6 +21,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.util.Locale;
 
 import org.junit.jupiter.api.extension.ConditionEvaluationResult;
 import org.junit.jupiter.api.extension.ExecutionCondition;
@@ -97,8 +98,9 @@ class DisableIfNotReachableExtension implements ExecutionCondition {
 		if (reachable) {
 			return enabled(format("%s is enabled because %s is reachable", context.getUniqueId(), config.url));
 		} else {
-			return disabled(format("%s is disabled because %s could not be reached in %dms", context.getUniqueId(),
-				config.url, config.timeout));
+			return disabled(String
+					.format(Locale.ROOT, "%s is disabled because %s could not be reached in %dms",
+						context.getUniqueId(), config.url, config.timeout));
 		}
 	}
 

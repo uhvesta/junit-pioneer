@@ -10,12 +10,12 @@
 
 package org.junitpioneer.vintage;
 
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 import static org.junit.platform.commons.support.AnnotationSupport.findAnnotation;
 
 import java.lang.reflect.Method;
 import java.time.Duration;
+import java.util.Locale;
 import java.util.Optional;
 
 import org.junit.jupiter.api.extension.ExtensionConfigurationException;
@@ -50,7 +50,7 @@ class TimeoutExtension implements InvocationInterceptor {
 			throw new ExtensionConfigurationException("Timeout for vintage @Test must be positive.");
 
 		assertTimeoutPreemptively(Duration.ofMillis(timeout), invocation::proceed,
-			format(TEST_RAN_TOO_LONG, extensionContext.getDisplayName(), timeout));
+			String.format(Locale.ROOT, TEST_RAN_TOO_LONG, extensionContext.getDisplayName(), timeout));
 	}
 
 	// vintage @Test is deprecated (not for removal)

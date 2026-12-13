@@ -15,6 +15,7 @@ import static org.junit.platform.commons.support.ReflectionSupport.invokeMethod;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.util.Locale;
 import java.util.Optional;
 
 import org.junit.jupiter.api.TestInstance;
@@ -92,9 +93,10 @@ class CartesianFactoryArgumentsProvider
 		if (count > testMethod.getParameterCount()) {
 			// If arguments count == parameters but one of the parameters should be auto-injected by JUnit.
 			// JUnit will throw a ParameterResolutionException for competing resolvers before we could get to this line.
-			throw new ParameterResolutionException(format(
-				"Method `%s` must register values for each parameter exactly once. Expected [%d] parameter sets, but got [%d].",
-				factory, testMethod.getParameterCount(), count));
+			throw new ParameterResolutionException(String
+					.format(Locale.ROOT,
+						"Method `%s` must register values for each parameter exactly once. Expected [%d] parameter sets, but got [%d].",
+						factory, testMethod.getParameterCount(), count));
 		}
 		return argumentSets;
 	}
