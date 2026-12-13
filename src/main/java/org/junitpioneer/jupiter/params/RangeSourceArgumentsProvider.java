@@ -14,6 +14,7 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Parameter;
 import java.util.List;
+import java.util.Locale;
 import java.util.Spliterator;
 import java.util.Spliterators;
 import java.util.stream.Stream;
@@ -79,7 +80,7 @@ class RangeSourceArgumentsProvider<N extends Number & Comparable<N>>
 
 		if (argumentsSources.size() != 1) {
 			String message = String
-					.format("Expected exactly one annotation to provide an ArgumentSource, found %d.",
+					.format(Locale.ROOT, "Expected exactly one annotation to provide an ArgumentSource, found %d.",
 						argumentsSources.size());
 			throw new IllegalArgumentException(message);
 		}

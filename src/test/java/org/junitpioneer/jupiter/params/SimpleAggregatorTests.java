@@ -78,8 +78,7 @@ class SimpleAggregatorTests {
 						.allSatisfy(exception -> assertThat(exception)
 								.hasCauseInstanceOf(ArgumentsAggregationException.class)
 								.hasMessageContaining(
-									"Could not aggregate arguments, no public constructor with %d parameters was found",
-									1)));
+									"Could not aggregate arguments, no public constructor with 1 parameters was found")));
 	}
 
 	@Test
