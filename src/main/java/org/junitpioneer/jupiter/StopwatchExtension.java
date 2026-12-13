@@ -12,7 +12,8 @@ package org.junitpioneer.jupiter;
 
 import static org.junitpioneer.jupiter.issue.IssueExtensionExecutionListener.TIME_REPORT_KEY;
 
-import java.time.Clock;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.extension.AfterTestExecutionCallback;
 import org.junit.jupiter.api.extension.BeforeTestExecutionCallback;
@@ -25,7 +26,6 @@ import org.junitpioneer.internal.PioneerAnnotationUtils;
  */
 class StopwatchExtension implements BeforeTestExecutionCallback, AfterTestExecutionCallback {
 
-	private final Clock clock = Clock.systemUTC();
 	private static final Namespace NAMESPACE = Namespace.create(StopwatchExtension.class);
 	static final String STORE_KEY = "StopwatchExtension";
 
@@ -41,7 +41,8 @@ class StopwatchExtension implements BeforeTestExecutionCallback, AfterTestExecut
 	}
 
 	private static void reportElapsedTime(ExtensionContext context, long elapsedTime) {
-		String message = String.format("Execution of '%s' took [%d] ms.", context.getDisplayName(), elapsedTime);
+		String message = String
+				.format(Locale.ROOT, "Execution of '%s' took [%d] ms.", context.getDisplayName(), elapsedTime);
 		context.publishReportEntry(STORE_KEY, message);
 		if (PioneerAnnotationUtils.isAnnotationPresent(context, Issue.class)) {
 			context.publishReportEntry(TIME_REPORT_KEY, String.valueOf(elapsedTime));
@@ -49,7 +50,7 @@ class StopwatchExtension implements BeforeTestExecutionCallback, AfterTestExecut
 	}
 
 	private void storeNowAsLaunchTime(ExtensionContext context) {
-		context.getStore(NAMESPACE).put(context.getUniqueId(), clock.instant().toEpochMilli());
+		context.getStore(NAMESPACE).put(context.getUniqueId(), System.nanoTime());
 	}
 
 	private long loadLaunchTime(ExtensionContext context) {
@@ -58,7 +59,7 @@ class StopwatchExtension implements BeforeTestExecutionCallback, AfterTestExecut
 
 	private long calculateElapsedTime(ExtensionContext context) {
 		long launchTime = loadLaunchTime(context);
-		return clock.instant().toEpochMilli() - launchTime;
+		return TimeUnit.NANOSECONDS.toMillis(Math.max(0L, System.nanoTime() - launchTime));
 	}
 
 }
