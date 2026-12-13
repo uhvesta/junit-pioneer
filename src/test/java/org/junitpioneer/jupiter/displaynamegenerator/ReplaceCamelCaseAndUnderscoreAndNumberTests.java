@@ -37,7 +37,8 @@ class ReplaceCamelCaseAndUnderscoreAndNumberTests extends ReplaceCamelCaseAndUnd
 			"TEST: Should return 5errors", "TEST: Should return 23 errors",
 			"TEST: Should return the value of maxResults",
 			"TEST: Should return the number of errors as numberOfErrors inferior or equal to 5 (String)",
-			"TEST: Should return the number of errors as numberOfErrors inferior or equal to 15");
+			"TEST: Should return the number of errors as numberOfErrors inferior or equal to 15",
+			"TEST: Is value negative");
 
 	}
 
@@ -94,6 +95,10 @@ class ReplaceCamelCaseAndUnderscoreAndNumberTests extends ReplaceCamelCaseAndUnd
 		@DisplayName("@DisplayName prevails")
 		@Test
 		void testDisplayNamePrevails() {
+		}
+
+		@Test
+		void isValueNegative() {
 		}
 
 	}
